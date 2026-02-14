@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil ILMI YASA RIZKI</title>
+    <!-- Menggunakan Font Google: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS VARIABLES --- */
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent: #38bdf8;
+            --border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* --- PROFILE CARD CONTAINER --- */
+        .profile-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            width: 100%;
+            max-width: 800px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- HEADER PROFILE (Foto & Nama) --- */
+        .profile-header {
+            text-align: center;
+            padding: 30px 20px 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .profile-img-container {
+            width: 230px; 
+            height: 230px;
+            margin: 0 auto 20px;
+            position: relative;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid var(--accent);
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center center;
+            transition: transform 0.5s ease;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.05);
+        }
+
+        .profile-name {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            background: linear-gradient(to right, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .profile-role {
+            color: var(--accent);
+            font-weight: 500;
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-size: 1.2rem;
+        }
+
+        .social-btn:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+            color: #0f172a;
+        }
+
+        /* --- CONTENT SECTIONS --- */
+        .profile-content {
+            padding: 30px;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+            border-left: 3px solid var(--accent);
+            padding-left: 10px;
+            font-weight: 600;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .info-list {
+            list-style: none;
+        }
+
+        .info-list li {
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding-bottom: 5px;
+        }
+
+        .info-list span.label {
+            color: var(--text-secondary);
+            min-width: 80px;
+        }
+
+        .info-list span.value {
+            font-weight: 500;
+            text-align: right;
+        }
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .skill-tag {
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        .exp-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            align-items: flex-start;
+        }
+
+        .exp-year {
+            background: rgba(255,255,255,0.05);
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            height: fit-content;
+        }
+
+        .exp-details h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .exp-details p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .exp-details span.role {
+            color: var(--accent);
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .portfolio-mini {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .mini-card {
+            background: rgba(0,0,0,0.2);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: 0.3s;
+        }
+
+        .mini-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent);
+        }
+
+        .mini-card img {
+            width: 100%;
+            height: 80px;
+            object-fit: cover;
+        }
+
+        .mini-card-info {
+            padding: 10px;
+        }
+
+        .mini-card-info h5 {
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .mini-card-info p {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .contact-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .action-btn {
+            display: block;
+            text-align: center;
+            padding: 12px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #0f172a;
+        }
+        .btn-primary:hover { background: #0ea5e9; }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.05);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+        .btn-secondary:hover { background: rgba(255,255,255,0.1); }
+
+        .profile-footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border-color);
+        }
+
+        @media (max-width: 600px) {
+            .grid-2, .contact-actions {
+                grid-template-columns: 1fr;
+            }
+            .profile-name { font-size: 1.6rem; }
+            .profile-content { padding: 20px; }
+            .info-list li { flex-direction: column; gap: 2px; }
+            .info-list span.value { text-align: left; }
+            .profile-img-container {
+                width: 190px; 
+                height: 190px;
+            }
+            .profile-header {
+                padding-top: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="profile-card">
+        
+        <!-- Header: Foto Formal -->
+        <header class="profile-header">
+            <div class="profile-img-container">
+                <img src="https://z-cdn-media.chatglm.cn/files/3821ad2c-ae00-45e9-9fd5-4e572d51dd98.JPG?auth_key=1871010741-b5d55aeb838d4532bd2057deedec1817-0-fb1a8c834c6898da8291faf111dec88d" alt="Foto Formal Ilmi" class="profile-img">
+            </div>
+            <h1 class="profile-name">ILMI YASA RIZKI</h1>
+            <p class="profile-role">Web Developer | Microsoft Excel | Microsoft Word</p>
+            
+            <div class="social-icons">
+                <a href="https://instagram.com/paizpairus" target="_blank" class="social-btn" title="Instagram">📷</a>
+                <a href="mailto:paizpairus@gmail.com" class="social-btn" title="Email">✉️</a>
+                <a href="https://wa.me/6285863489230" target="_blank" class="social-btn" title="WhatsApp">📱</a>
+            </div>
+        </header>
+
+        <div class="profile-content">
+            
+            <!-- Grid Kiri: Biodata & Deskripsi -->
+            <div class="grid-2">
+                <div>
+                    <h3 class="section-title">Tentang Saya</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 15px; line-height: 1.6;">
+                        Hi, Saya <strong>ILMI YASA RIZKI</strong>. Seorang pelajar SMAN yang sudah bisa membuat website pribadi dan menguasai tentang Microsoft Excel.
+                    </p>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 15px;">
+                        <strong>Hobi:</strong> Jalan-jalan, Traveling.<br>
+                        <strong>Cita-cita:</strong> Masinis.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="section-title">Info Pribadi</h3>
+                    <ul class="info-list">
+                        <li><span class="label">Umur</span> <span class="value">17 Tahun 8 Bulan</span></li>
+                        <li><span class="label">Sekolah</span> <span class="value">SMAN 1 JASINGA</span></li>
+                        
+                        <!-- LOKASI DIUBAH & DIPINDAHKAN SEBELUM EMAIL -->
+                        <li><span class="label">Lokasi</span> <span class="value">Kp. Sipak 02 RT 01 Rw 02 Kec. Jasinga Kab. Bogor</span></li>
+                        
+                        <li><span class="label">Email</span> <span class="value">paizpairus@gmail.com</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Skills -->
+            <div>
+                <h3 class="section-title">Keahlian</h3>
+                <div class="skills-container">
+                    <span class="skill-tag">HTML</span>
+                    <span class="skill-tag">CSS</span>
+                    <span class="skill-tag">JavaScript</span>
+                    <span class="skill-tag">Desain Canva</span>
+                    <span class="skill-tag">Microsoft Excel</span>
+                    <span class="skill-tag">Microsoft Word</span>
+                </div>
+            </div>
+
+            <!-- Pengalaman -->
+            <div>
+                <h3 class="section-title">Pengalaman Organisasi</h3>
+                <div class="exp-item">
+                    <div class="exp-year">2024-2025</div>
+                    <div class="exp-details">
+                        <h4>KSS</h4>
+                        <span class="role">SEKBID 5</span>
+                        <p>Bertanggung jawab dalam bidang organisasi KSS sekolah.</p>
+                    </div>
+                </div>
+                <div class="exp-item">
+                    <div class="exp-year">2025-2026</div>
+                    <div class="exp-details">
+                        <h4>SEMINAR</h4>
+                        <span class="role">SEKRETARIS IT CLUB</span>
+                        <p>Mengelola administrasi dan kegiatan IT Club sekolah.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Portofolio (GAMBAR DIGANTI KE FOTO PANTAI) -->
+            <div style="margin-top: 30px;">
+                <h3 class="section-title">Portofolio</h3>
+                <div class="portfolio-mini">
+                    <!-- Item 1: Jalan Ninja -->
+                    <div class="mini-card">
+                        <img src="https://z-cdn-media.chatglm.cn/files/3420eb91-59a4-4aa3-b9de-09cc91166db3.jpg?auth_key=1870975974-9528a50cb3694640a5f582c1ef0ac0a4-0-d970ac30a85b7eb675bb930bc2c70bf9" alt="AI Engineer">
+                        <div class="mini-card-info">
+                            <h5>Jalan Ninja AI Engineer</h5>
+                            <p>Talks & Sertifikat</p>
+                        </div>
+                    </div>
+                    <!-- Item 2: Data Scientist -->
+                    <div class="mini-card">
+                        <img src="https://z-cdn-media.chatglm.cn/files/3420eb91-59a4-4aa3-b9de-09cc91166db3.jpg?auth_key=1870975974-9528a50cb3694640a5f582c1ef0ac0a4-0-d970ac30a85b7eb675bb930bc2c70bf9" alt="Data Science">
+                        <div class="mini-card-info">
+                            <h5>Data Scientist 101</h5>
+                            <p>Talks & Sertifikat</p>
+                        </div>
+                    </div>
+                    <!-- Item 3: AI Connect -->
+                    <div class="mini-card">
+                        <img src="https://z-cdn-media.chatglm.cn/files/3420eb91-59a4-4aa3-b9de-09cc91166db3.jpg?auth_key=1870975974-9528a50cb3694640a5f582c1ef0ac0a4-0-d970ac30a85b7eb675bb930bc2c70bf9" alt="AI Connect">
+                        <div class="mini-card-info">
+                            <h5>AI Connect</h5>
+                            <p>Sertifikat Event</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Buttons -->
+            <div class="contact-actions">
+                <a href="https://wa.me/6285863489230" target="_blank" class="action-btn btn-primary">
+                    Chat WhatsApp
+                </a>
+                <a href="mailto:paizpairus@gmail.com" class="action-btn btn-secondary">
+                    Kirim Email
+                </a>
+            </div>
+
+        </div>
+
+        <footer class="profile-footer">
+            <p>&copy; 2026 ILMI YASA RIZKI. All rights reserved.</p>
+        </footer>
+
+    </main>
+
+</body>
+</html>
